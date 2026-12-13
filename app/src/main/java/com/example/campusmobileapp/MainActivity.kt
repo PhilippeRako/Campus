@@ -22,6 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,6 +34,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -160,9 +164,30 @@ fun EventCardCompletPreview() {
     }
 }
 
+
+@Composable
+fun SearchField(
+    state: TextFieldState,
+    modifier: Modifier = Modifier
+) {
+    TextField(
+        value = state.text.toString(),
+        onValueChange = { state.setTextAndPlaceCursorAtEnd(it) },
+        modifier = modifier,
+        label = { Text("Rechercher") }
+    )
+}
+
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EventListScreen(events: List<Event>) {
+    val queryState = rememberTextFieldState()
+
+    val visibleEvents = events.filter {
+        it.title.contains(queryState.text, ignoreCase = true)
+    }
+
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -181,6 +206,15 @@ fun EventListScreen(events: List<Event>) {
             contentPadding = innerPadding
         ) {
             item {
+                SearchField(
+                    state = queryState,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Text("Résultats : ${visibleEvents.size}")
+            }
+
+            item {
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -195,7 +229,7 @@ fun EventListScreen(events: List<Event>) {
                 }
             }
 
-            items(events, key = { it.id }) { event ->
+            items(visibleEvents, key = { it.id }) { event ->
                 EventCard(
                     event = event,
                     onClick = {
