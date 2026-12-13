@@ -1,4 +1,3 @@
-
 package com.example.campusmobileapp
 
 import android.content.res.Configuration.UI_MODE_NIGHT_NO
@@ -65,7 +64,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CampusMobileAppTheme {
-                EventListScreen(sampleEvents)
+                EventsScreen()
             }
         }
     }
@@ -199,15 +198,15 @@ fun CategoryRow(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EventListScreen(events: List<Event>) {
+fun EventListScreen(
+    events: List<Event>,
+    favoriteIds: List<Int>,
+    onFavoriteToggle: (Int) -> Unit
+) {
     val queryState = rememberTextFieldState()
 
     var selectedCategory by rememberSaveable {
         mutableStateOf<String?>(null)
-    }
-
-    var favoriteIds by rememberSaveable {
-        mutableStateOf(listOf<Int>())
     }
 
     val categories = events.map { it.category }.distinct()
@@ -259,8 +258,6 @@ fun EventListScreen(events: List<Event>) {
             }
 
             items(visibleEvents, key = { it.id }) { event ->
-                val isFavorite = event.id in favoriteIds
-
                 EventCard(
                     event = event,
                     onClick = {
@@ -269,11 +266,9 @@ fun EventListScreen(events: List<Event>) {
                     onBook = {
                         Log.d("Campus", "Réservation ${event.title}")
                     },
-                    isFavorite = isFavorite,
+                    isFavorite = event.id in favoriteIds,
                     onFavoriteClick = {
-                        favoriteIds =
-                            if (isFavorite) favoriteIds - event.id
-                            else favoriteIds + event.id
+                        onFavoriteToggle(event.id)
                     }
                 )
             }
@@ -331,7 +326,11 @@ fun EventDetailScreen(
 @Composable
 fun EventListLightPreview() {
     CampusMobileAppTheme(darkTheme = false) {
-        EventListScreen(sampleEvents)
+        EventListScreen(
+            events = sampleEvents,
+            favoriteIds = emptyList(),
+            onFavoriteToggle = {}
+        )
     }
 }
 
@@ -343,7 +342,11 @@ fun EventListLightPreview() {
 @Composable
 fun EventListDarkPreview() {
     CampusMobileAppTheme(darkTheme = true) {
-        EventListScreen(sampleEvents)
+        EventListScreen(
+            events = sampleEvents,
+            favoriteIds = emptyList(),
+            onFavoriteToggle = {}
+        )
     }
 }
 
