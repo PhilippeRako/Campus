@@ -37,6 +37,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -200,11 +204,16 @@ fun CategoryRow(
 fun EventListScreen(events: List<Event>) {
     val queryState = rememberTextFieldState()
 
-    val visibleEvents = events.filter {
-        it.title.contains(queryState.text, ignoreCase = true)
+    var selectedCategory by rememberSaveable {
+        mutableStateOf<String?>(null)
     }
 
     val categories = events.map { it.category }.distinct()
+
+    val visibleEvents = events.filter {
+        it.title.contains(queryState.text, ignoreCase = true) &&
+                (selectedCategory == null || it.category == selectedCategory)
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -235,8 +244,11 @@ fun EventListScreen(events: List<Event>) {
             item {
                 CategoryRow(
                     categories = categories,
-                    selected = null,
-                    onCategorySelect = {}
+                    selected = selectedCategory,
+                    onCategorySelect = { category ->
+                        selectedCategory =
+                            if (selectedCategory == category) null else category
+                    }
                 )
             }
 
