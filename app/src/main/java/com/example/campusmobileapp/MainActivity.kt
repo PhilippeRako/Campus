@@ -104,7 +104,9 @@ fun GreetingPreview() {
 fun EventCard(
     event: Event,
     onClick: () -> Unit,
-    onBook: () -> Unit
+    onBook: () -> Unit,
+    isFavorite: Boolean,
+    onFavoriteClick: () -> Unit
 ) {
     Card(
         onClick = onClick,
@@ -143,6 +145,13 @@ fun EventCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
+                TextButton(onClick = onFavoriteClick) {
+                    Text(
+                        if (isFavorite) "★ Favori"
+                        else "☆ Ajouter aux favoris"
+                    )
+                }
+
                 TextButton(
                     onClick = onBook,
                     enabled = event.capacity > 0
@@ -161,7 +170,9 @@ fun EventCardCompletPreview() {
         EventCard(
             event = events[4],
             onClick = {},
-            onBook = {}
+            onBook = {},
+            isFavorite = false,
+            onFavoriteClick = {}
         )
     }
 }
@@ -206,6 +217,10 @@ fun EventListScreen(events: List<Event>) {
 
     var selectedCategory by rememberSaveable {
         mutableStateOf<String?>(null)
+    }
+
+    var favoriteIds by rememberSaveable {
+        mutableStateOf(listOf<Int>())
     }
 
     val categories = events.map { it.category }.distinct()
@@ -253,6 +268,8 @@ fun EventListScreen(events: List<Event>) {
             }
 
             items(visibleEvents, key = { it.id }) { event ->
+                val isFavorite = event.id in favoriteIds
+
                 EventCard(
                     event = event,
                     onClick = {
@@ -260,6 +277,12 @@ fun EventListScreen(events: List<Event>) {
                     },
                     onBook = {
                         Log.d("Campus", "Réservation ${event.title}")
+                    },
+                    isFavorite = isFavorite,
+                    onFavoriteClick = {
+                        favoriteIds =
+                            if (isFavorite) favoriteIds - event.id
+                            else favoriteIds + event.id
                     }
                 )
             }
