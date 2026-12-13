@@ -13,3 +13,6 @@ Version finale en mode sombre : <img width="458" height="938" alt="image" src="h
 CAMPUS 3.1 
 Interface finale de la partie 1 (barre de recherche dynamique, choix de catégorie et système d'ajout aux favoris local) :  <img width="359" height="797" alt="image" src="https://github.com/user-attachments/assets/c8152ff2-73a3-4fe8-bc5c-12feb3789c76" />
 
+Interface finale de la partie 2 (Structure complète du projet modifiée et compteur persistant pour les favoris) <img width="374" height="809" alt="image" src="https://github.com/user-attachments/assets/2f5c9330-77a8-49a1-adad-2096f4f834e9" />
+
+
