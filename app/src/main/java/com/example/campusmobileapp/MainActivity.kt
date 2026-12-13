@@ -68,8 +68,6 @@ val events = listOf(
         "Un atelier pour découvrir Jetpack Compose et créer des interfaces Android.")
 )
 
-val categories = listOf("TECH", "SPORT", "CAMPUS")
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -164,7 +162,6 @@ fun EventCardCompletPreview() {
     }
 }
 
-
 @Composable
 fun SearchField(
     state: TextFieldState,
@@ -178,6 +175,25 @@ fun SearchField(
     )
 }
 
+@Composable
+fun CategoryRow(
+    categories: List<String>,
+    selected: String?,
+    onCategorySelect: (String) -> Unit
+) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items(categories) { category ->
+            FilterChip(
+                selected = category == selected,
+                onClick = { onCategorySelect(category) },
+                label = { Text(category) }
+            )
+        }
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -187,6 +203,8 @@ fun EventListScreen(events: List<Event>) {
     val visibleEvents = events.filter {
         it.title.contains(queryState.text, ignoreCase = true)
     }
+
+    val categories = events.map { it.category }.distinct()
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -215,18 +233,11 @@ fun EventListScreen(events: List<Event>) {
             }
 
             item {
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(categories) { category ->
-                        FilterChip(
-                            selected = false,
-                            onClick = {},
-                            label = { Text(category) }
-                        )
-                    }
-                }
+                CategoryRow(
+                    categories = categories,
+                    selected = null,
+                    onCategorySelect = {}
+                )
             }
 
             items(visibleEvents, key = { it.id }) { event ->
