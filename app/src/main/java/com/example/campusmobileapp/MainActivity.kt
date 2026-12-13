@@ -248,6 +248,10 @@ fun EventListScreen(events: List<Event>) {
             contentPadding = innerPadding
         ) {
             item {
+                Text("Mes favoris : ${favoriteIds.size}")
+            }
+
+            item {
                 SearchField(
                     state = queryState,
                     modifier = Modifier.fillMaxWidth()
