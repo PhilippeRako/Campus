@@ -9,3 +9,7 @@ Partie 2 question 1 : <img width="428" height="898" alt="image" src="https://git
 Partie 2 question 4 : <img width="446" height="928" alt="image" src="https://github.com/user-attachments/assets/79af964e-488e-49ce-905c-f33d4aca2efa" />
 
 Version finale en mode sombre : <img width="458" height="938" alt="image" src="https://github.com/user-attachments/assets/574fe17c-1245-4502-8802-e619de70eb2c" />
+
+CAMPUS 3.1 
+Interface finale de la partie 1 (barre de recherche dynamique, choix de catégorie et système d'ajout aux favoris local) :  <img width="359" height="797" alt="image" src="https://github.com/user-attachments/assets/c8152ff2-73a3-4fe8-bc5c-12feb3789c76" />
+
